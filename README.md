@@ -32,13 +32,13 @@ UCI *Predict Students' Dropout and Academic Success* (CC BY 4.0): 4,424 students
 | Dropout | 1,421 | 32.1% |
 | Enrolled (still studying, graduating late) | 794 | 17.9% |
 
-The dataset authors had already handled missing values and outliers. All values were checked against the data dictionary and fall within the documented codes and ranges. Most students are young, domestic, daytime students, but a quarter entered at 25 or over.
+The data has 36 variables plus the outcome, with no missing values or duplicates; the dataset authors had already handled outliers. All values were checked against the data dictionary and fall within the documented codes and ranges. Most students are young, domestic, daytime students, but a quarter entered at 25 or over.
 
 ## 3. Approach
 1. **Validate and prepare:** check values against the data dictionary; add readable labels next to coded columns.
 2. **Explore:** outcome by student profile, financial status, semester-1 results, age and course (crosstabs with chi-square tests, group comparisons, correlation).
-3. **Model:** predict the three outcomes using only information available before semester 2. All semester-2 variables are excluded to avoid data leakage. Logistic regression and Random Forest with balanced class weights, compared with 5-fold cross-validation.
-4. **Score:** give every student an out-of-fold risk score (the model never scores a student it was trained on) and a risk band: predicted Dropout = **High**, predicted Enrolled = **Medium**, predicted Graduate = **Low**. High and Medium are *flagged* for contact.
+3. **Model:** predict the three outcomes using only information available before semester 2. Data split 80/20 into training and test sets, stratified by outcome. All semester-2 variables are excluded to avoid data leakage: they are not available when the decision is made, and they are highly correlated with semester 1 (units passed r = 0.90), so excluding them costs little. Logistic regression and Random Forest with balanced class weights, compared with 5-fold cross-validation.
+4. **Score:** give every student an out-of-fold risk score (the model never scores a student it was trained on) and a risk band: predicted Dropout = **High**, predicted Enrolled = **Medium**, predicted Graduate = **Low**. High and Medium are *flagged* for contact. *Recall* is the share of students who later dropped out that were flagged.
 5. **Present:** Power BI dashboard that moves from what happens, to when it first shows, to who is at risk, to what to do.
 
 ## 4. Key findings
@@ -79,14 +79,14 @@ Using only enrolment, financial and semester-1 data, the logistic regression fla
 <img src="images/06_risk_bands.png" width="650" alt="Actual outcome by model risk band">
 
 ## 5. Dashboard
-Four pages in Power BI. Design, measures and colour rules are documented in [`dashboard/README.md`](dashboard/README.md); a PDF export is in [`dashboard/STUDENT.pdf`](dashboard/STUDENT.pdf).
+Built for the university's student success team: planning leaders, academic advisers, Student Financial Support and course coordinators. The four pages move from what happens, to when it first shows, to who is at risk, to what to do, so each audience can go straight to the page that supports its decision. Design, measures and colour rules are documented in [`dashboard/README.md`](dashboard/README.md); a PDF export is in [`dashboard/STUDENT.pdf`](dashboard/STUDENT.pdf).
 
-| Page | Message |
-|---|---|
-| 1. Outcome Overview | One in three students does not complete their degree |
-| 2. First-Semester Indicators | First-semester results provide the earliest warning of dropout |
-| 3. Student Risk Factors | Overdue tuition fees and mature-age entry are the strongest risk signals |
-| 4. Support Recommendations | Early identification enables targeted academic and financial support |
+| Page | For | Message |
+|---|---|---|
+| 1. Outcome Overview | Planning and senior leaders: is retention a problem worth acting on? | One in three students does not complete their degree |
+| 2. First-Semester Indicators | Advisers: why the risk check runs after semester 1 | First-semester results provide the earliest warning of dropout |
+| 3. Student Risk Factors | Student Financial Support and advisers: who needs what kind of help | Overdue tuition fees and mature-age entry are the strongest risk signals |
+| 4. Support Recommendations | Advisers: who to contact first, and with what support | Early identification enables targeted academic and financial support |
 
 <details>
 <summary>Show all four dashboard pages</summary>
@@ -103,6 +103,7 @@ Four pages in Power BI. Design, measures and colour rules are documented in [`da
 2. **Link Student Financial Support with advisers.** Overdue fees trigger a joint check-in that covers a payment plan as well as study progress (517 flagged students).
 3. **Offer flexible options for mature students.** Flexible deadlines, part-time load and evening advising hours for students aged 25 and over (834 flagged students).
 4. **Use the risk list to prioritise, not to decide.** The list tells advisers who to call first and why; the decision about what support to offer stays with the adviser and the student.
+5. **Maintain the model.** Retrain on each new intake, and adjust the High/Medium cut-off to match adviser capacity: a lower cut-off catches more dropouts but adds more false alarms.
 
 ### Example contact list
 The ten highest-risk students, as advisers would see them at the end of semester 1. The actual outcome is deliberately not shown, because in real use it is not yet known.
@@ -125,6 +126,7 @@ The ten highest-risk students, as advisers would see them at the end of semester
 - **Protected attributes in the model.** The risk model was trained on all enrolment variables available before semester 2, which include gender, nationality and special educational needs. Before any real use, these should be removed or the model tested for fairness (for example, comparing recall and false alarms across groups).
 - **Age** is used only to offer flexible study options, never to exclude or deprioritise a student.
 - **Human in the loop.** The risk score supports an adviser's judgement; it does not make decisions about students.
+- **Governance.** Risk scores should be visible only to advisers and support staff, and students should be told how their data is used.
 
 ## 8. Limitations
 - One institution in Portugal; results may not transfer to other universities.
@@ -134,10 +136,16 @@ The ten highest-risk students, as advisers would see them at the end of semester
 - The model includes gender, nationality and special educational needs as inputs and has not had a fairness review (see Ethics).
 - GDP, unemployment and inflation take only one value per intake year, so they act as cohort markers and are not interpreted.
 
-## 9. Repository contents
+## 9. What this case demonstrates
+- Framing an analysis around a business decision (whom to contact, and with what support) rather than around a model score.
+- Reading data in context: separating real drivers from look-alike effects (age vs living away from home; student mix vs course).
+- Communicating results to non-technical users through a Power BI dashboard with insight-led titles and consistent colour rules.
+
+## 10. Repository contents
 
 | Folder / file | Content |
 |---|---|
+| `GiaKhiemTruong_Portfolio_StudentDropout.pdf` | Four-page case study summary |
 | `Student Data.ipynb` | Full analysis: validation, EDA, modelling, risk scores, findings |
 | `data/` | Data dictionary and code lookup. The raw CSV is not committed; download it from the [UCI repository](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success) into `data/data.csv` |
 | `dashboard/` | Power BI file, PDF export, screenshots and design notes |
