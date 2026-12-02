@@ -6,12 +6,12 @@
 
 The four pages follow the story of the analysis: what happens → when it first shows → who is at risk → what to do about it.
 
-| Page | Title | Question it answers |
-|---|---|---|
-| 1. Outcome Overview | One in three students does not complete their degree | How many students drop out, graduate late or graduate? |
-| 2. First-Semester Indicators | First-semester results provide the earliest warning of dropout | What does semester 1 tell us about who will drop out? |
-| 3. Student Risk Factors | Overdue tuition fees and mature-age entry are the strongest risk signals | Which financial and personal factors go with dropout? |
-| 4. Support Recommendations | Early identification enables targeted academic and financial support | Which support do flagged students need, and how far can the risk bands be trusted? |
+| Page | For | Title | Question it answers |
+|---|---|---|---|
+| 1. Outcome Overview | Planning and senior leaders | One in three students does not complete their degree | How many students drop out, graduate late or graduate? |
+| 2. First-Semester Indicators | Advisers, course coordinators | First-semester results provide the earliest warning of dropout | What does semester 1 tell us about who will drop out? |
+| 3. Student Risk Factors | Student Financial Support, advisers | Overdue tuition fees and mature-age entry are the strongest risk signals | Which financial and personal factors go with dropout? |
+| 4. Support Recommendations | Advisers | Early identification enables targeted academic and financial support | Which support do flagged students need, and how far can the risk bands be trusted? |
 
 ![Page 1](screenshots/01_outcome_overview.png)
 ![Page 2](screenshots/02_first_semester_indicators.png)
