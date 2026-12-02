@@ -1,0 +1,11 @@
+# Raw and generated data (download data.csv from UCI; risk_scores.csv is written by the notebook)
+data/*.csv
+!data/code_lookup.csv
+
+# Old copies and temporary files
+backup/
+*.zip
+~$*
+.ipynb_checkpoints/
+*.tmp
+*.docx
